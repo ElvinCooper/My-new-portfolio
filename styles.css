@@ -749,6 +749,51 @@
 
   }
 
- 
+/* Sobre mí (mostrar más / menos) */
+        .about-more-wrap {
+            margin-top: 0.25rem;
+        }
 
-  
+        .about-more-collapsible {
+            display: none;
+        }
+
+        .about-more-collapsible.open {
+            display: block;
+        }
+
+        .about-toggle-btn {
+            margin-top: 0.25rem;
+            background: transparent;
+            border: 1px solid #34383d;
+            color: #d6d9dd;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .about-toggle-btn:hover {
+            border-color: #5a5f66;
+            color: #fff;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .about-toggle-btn:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+
+        .about-toggle-btn i {
+            font-size: 0.85rem;
+            transition: transform 0.25s ease;
+        }
+
+        .about-toggle-btn[aria-expanded="true"] i {
+            transform: rotate(180deg);
+        }

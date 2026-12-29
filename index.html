@@ -253,6 +253,7 @@
             display: block;
         }
 
+
         .tech-category {
             margin-top: 32px;
         }
@@ -816,6 +817,30 @@
             }
         }
 
+
+        /* Sobre mí (mostrar más / menos) */
+        .about-more-wrap { margin-top: 0.25rem; }
+        .about-more-collapsible { display: none; }
+        .about-more-collapsible.open { display: block; }
+        .about-toggle-btn {
+            margin-top: 0.25rem;
+            background: transparent;
+            border: 1px solid #34383d;
+            color: #d6d9dd;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+        .about-toggle-btn:hover { border-color: #5a5f66; color: #fff; background: rgba(255,255,255,0.03); }
+        .about-toggle-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+        .about-toggle-btn i { font-size: 0.85rem; transition: transform 0.25s ease; }
+        .about-toggle-btn[aria-expanded="true"] i { transform: rotate(180deg); }
     </style>
 </head>
 <body>
@@ -866,11 +891,20 @@
                         <h2 class="section-title">Sobre Mí</h2>
                         <div class="about-text">
                             <p>Desarrollador de software con experiencia en el ecosistema Oracle dentro de entornos empresariales y un enfoque creciente en desarrollo backend, integración de sistemas y automatización.</p>
-                            <p>Actualmente trabajo como Programador Analista en Central Romana (República Dominicana), participando en el mantenimiento y evolución de aplicaciones empresariales mediante Oracle Database, SQL, PL/SQL, Oracle Forms y Oracle Reports. Esta experiencia me ha permitido desarrollar una comprensión sólida de la lógica de negocio, los datos y las necesidades operativas de los sistemas corporativos, además de implementar un proceso programado sobre Ubuntu Server que monitorea información de Oracle y la envía periódicamente a un sistema externo mediante una API REST.</p>
+
+                            <div class="about-more-wrap">
+                                <div class="about-more-collapsible" id="aboutMoreContent" aria-hidden="true">
+                                    <p>Actualmente trabajo como Programador Analista en Central Romana (República Dominicana), participando en el mantenimiento y evolución de aplicaciones empresariales mediante Oracle Database, SQL, PL/SQL, Oracle Forms y Oracle Reports. Esta experiencia me ha permitido desarrollar una comprensión sólida de la lógica de negocio, los datos y las necesidades operativas de los sistemas corporativos, además de implementar un proceso programado sobre Ubuntu Server que monitorea información de Oracle y la envía periódicamente a un sistema externo mediante una API REST.</p>
                             <p>En paralelo, desarrollo proyectos independientes de backend con Python, FastAPI, APIs REST, PostgreSQL, Docker, Git, GitHub Actions, Pytest y Linux. También exploro la integración de servicios y automatizaciones mediante webhooks, n8n, Model Context Protocol (MCP) y laboratorios de observabilidad de aplicaciones basadas en modelos de IA (OmniRoute y Langfuse).</p>
                             <p>Mi flujo de trabajo incorpora desarrollo asistido por IA, flujos agénticos e integración de herramientas mediante servidores MCP y archivos de contexto estructurados. Como proyecto personal, desarrollé un servidor MCP en Python para conectar agentes de IA con entornos de Oracle Database.</p>
                             <p>Me interesa construir soluciones mantenibles que conecten sistemas existentes con tecnologías modernas, aportando criterio técnico y comprensión del contexto empresarial.</p>
-                            
+                                </div>
+                                <button type="button" class="about-toggle-btn" id="aboutToggleBtn" aria-expanded="false" aria-controls="aboutMoreContent">
+                                    <span class="about-toggle-label">Mostrar m&aacute;s</span>
+                                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
                             <div class="mt-4 text-center text-lg-start">
                                 <a href="CV/Elvin_Cooper_CV.pdf" download class="btn-download-cv">
                                     <i class="bi bi-file-earmark-arrow-down-fill"></i> Descargar mi CV
@@ -1067,6 +1101,17 @@
                 <div class="row mt-5" id="estudios">
                     <div class="col-12">
                         <h2 class="section-title">Estudios</h2>
+                        <button type="button" class="stack-toggle-btn mt-3" id="estudiosToggleBtn" aria-expanded="false" aria-controls="estudiosContent">
+                            <span class="stack-toggle-left">
+                                <span class="stack-toggle-title"><i class="bi bi-mortarboard-fill"></i> Formaci&oacute;n y Certificados</span>
+                                <span class="stack-toggle-sub">Haz clic para desplegar estudios y certificados</span>
+                            </span>
+                            <span class="stack-toggle-right">
+                                <span class="stack-count-badge d-none d-sm-inline">4 estudios &middot; 5 certificados</span>
+                                <i class="bi bi-chevron-down stack-chevron" aria-hidden="true"></i>
+                            </span>
+                        </button>
+                        <div class="stack-collapsible" id="estudiosContent">
                         <div class="row mt-4">
                             <div class="col-md-6 mb-4">
                                 <div class="experience-box" style="margin-bottom: 30px;">
@@ -1141,6 +1186,7 @@
                                 </a>
                             </div>
                         </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1150,6 +1196,17 @@
         <section id="experiencia">
             <div class="container">
                 <h2 class="section-title">Experiencia Laboral</h2>
+                <button type="button" class="stack-toggle-btn mt-3" id="experienciaToggleBtn" aria-expanded="false" aria-controls="experienciaContent">
+                    <span class="stack-toggle-left">
+                        <span class="stack-toggle-title"><i class="bi bi-briefcase-fill"></i> Historial profesional</span>
+                        <span class="stack-toggle-sub">Haz clic para desplegar la experiencia laboral</span>
+                    </span>
+                    <span class="stack-toggle-right">
+                        <span class="stack-count-badge d-none d-sm-inline">3 roles</span>
+                        <i class="bi bi-chevron-down stack-chevron" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="stack-collapsible" id="experienciaContent">
                 <div class="row mt-5">
                     <div class="col-lg-10 mx-auto">
                         <div class="experience-box">
@@ -1216,6 +1273,7 @@
                         </div>
                     </div>
                 </div>
+                </div>
             </div>
         </section>
 
@@ -1223,6 +1281,17 @@
         <section id="proyectos">
             <div class="container">
                 <h2 class="section-title">Proyectos Destacados</h2>
+                <button type="button" class="stack-toggle-btn mt-3" id="proyectosToggleBtn" aria-expanded="false" aria-controls="proyectosContent">
+                    <span class="stack-toggle-left">
+                        <span class="stack-toggle-title"><i class="bi bi-folder2-open"></i> Proyectos seleccionados</span>
+                        <span class="stack-toggle-sub">Haz clic para desplegar los proyectos</span>
+                    </span>
+                    <span class="stack-toggle-right">
+                        <span class="stack-count-badge d-none d-sm-inline">3 proyectos</span>
+                        <i class="bi bi-chevron-down stack-chevron" aria-hidden="true"></i>
+                    </span>
+                </button>
+                <div class="stack-collapsible" id="proyectosContent">
                 <div class="row mt-5 g-4 justify-content-center">
 
                     <!-- Proyecto Oracle Database MCP Server -->
@@ -1309,6 +1378,7 @@
                     </div>
 
                 </div>
+                </div>
             </div>
         </section>
 
@@ -1376,15 +1446,63 @@
             });
 
             /* ==========================================
-            DESPLEGABLE DE STACK TECNOLÓGICO
+            DESPLEGABLES (STACK / SECCIONES)
             ========================================== */
-            const stackToggleBtn = document.getElementById('stackToggleBtn');
-            const stackContent = document.getElementById('stackContent');
+            function openCollapsibleById(id) {
+                const target = document.getElementById(id);
+                const btn = document.querySelector('.stack-toggle-btn[aria-controls="' + id + '"]');
+                if (!target || !btn) return;
+                target.classList.add('open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
 
-            if (stackToggleBtn && stackContent) {
-                stackToggleBtn.addEventListener('click', function() {
-                    const isOpen = stackContent.classList.toggle('open');
-                    stackToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            document.querySelectorAll('.stack-toggle-btn[aria-controls]').forEach(function(btn) {
+                const targetId = btn.getAttribute('aria-controls');
+                const target = targetId ? document.getElementById(targetId) : null;
+                if (!target) return;
+
+                btn.addEventListener('click', function() {
+                    const isOpen = target.classList.toggle('open');
+                    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+            });
+
+            function openForHash(hash) {
+                if (!hash || hash === '#') return;
+                const section = document.querySelector(hash);
+                if (!section) return;
+                const collapsible = section.querySelector('.stack-collapsible') || (section.classList.contains('stack-collapsible') ? section : section.closest('.stack-collapsible'));
+                if (collapsible && collapsible.id && !collapsible.classList.contains('open')) {
+                    openCollapsibleById(collapsible.id);
+                }
+            }
+
+            // Abrir sección si se navega por ancla
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    const hash = this.getAttribute('href');
+                    if (hash && hash.startsWith('#')) {
+                        openForHash(hash);
+                    }
+                });
+            });
+            openForHash(window.location.hash);
+
+            /* ==========================================
+            SOBRE MÍ: MOSTRAR MÁS / MENOS
+            ========================================== */
+            const aboutToggleBtn = document.getElementById('aboutToggleBtn');
+            const aboutMoreContent = document.getElementById('aboutMoreContent');
+
+            if (aboutToggleBtn && aboutMoreContent) {
+                const aboutLabel = aboutToggleBtn.querySelector('.about-toggle-label');
+                aboutToggleBtn.addEventListener('click', function() {
+                    const isOpen = aboutMoreContent.classList.toggle('open');
+                    aboutToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    aboutMoreContent.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+                    if (aboutLabel) {
+                        aboutLabel.textContent = isOpen ? 'Mostrar menos' : 'Mostrar más';
+                    }
                 });
             }
 
